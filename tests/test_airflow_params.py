@@ -78,6 +78,7 @@ class AirflowSchemaTest(unittest.TestCase):
         })
         self.assertTrue(params["name"].required)
         self.assertTrue(params["helpdesk_ticket_callback_url"].immutable)
+        self.assertNotIn("helpdesk_ticket_callback_url", schema["properties"])
         self.assertEqual(schema["oneOf"], metadata["schema"]["oneOf"])
         self.assertEqual(extra["pretty_task_log_formatter"], {"task": "formatter"})
 

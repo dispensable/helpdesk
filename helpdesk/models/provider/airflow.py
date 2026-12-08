@@ -141,10 +141,11 @@ class AirflowProvider(BaseProvider):
                 logger.debug("extra info %s", extra_info)
                 immutable = extra_info.get("immutable", False)
                 visible_when = extra_info.get("visible_when")
-                json_schema["properties"][param_name] = {"type": airflow_param_type}
-                json_schema["properties"][param_name].update(
-                    extra_info.get("json_schema", {})
-                )
+                if not immutable:
+                    json_schema["properties"][param_name] = {"type": airflow_param_type}
+                    json_schema["properties"][param_name].update(
+                        extra_info.get("json_schema", {})
+                    )
                 logger.debug(
                     "json schema after merge: %s", json.dumps(json_schema, indent=2)
                 )
